@@ -24,7 +24,7 @@
     "bonus": 1,
     "token_per_point": 50000000
   },
-  "title": "大冰小屋 AI 集训营",
+  "title": "学员AI擂台排行榜",
   "start_date": "2026-11-17",
   "poll_seconds": 20,
   "sheet_daily_at": "12:00",

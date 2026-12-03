@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-且曼大冰小屋 AI 擂台榜 · 飞书多维表格同步程序
+学员AI擂台排行榜 · 飞书多维表格同步程序
 零依赖，Python 3.8 以上直接运行： python3 sync_server.py
 
 做三件事：
@@ -31,7 +31,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HTML_NAME = '且曼大冰小屋AI擂台榜.html'
+HTML_NAME = '学员AI擂台排行榜.html'
 CONFIG_PATH = os.path.join(HERE, 'config.json')
 BASELINE_PATH = os.path.join(HERE, '.baseline.json')
 BONUS_BASE_PATH = os.path.join(HERE, '.bonus_baseline.json')
@@ -52,7 +52,7 @@ DEFAULTS = {
     'rules': {'note': 1, 'homework': 1, 'attendance': 1, 'bonus': 1, 'token_per_point': 50000000},
     'sheet_mode': 'score',
     'sheet_day_max': 0,   # 每天每项最多几分；0 = 不封顶
-    'title': '大冰小屋 AI 集训营',
+    'title': '学员AI擂台排行榜',
     'start_date': '',
     'poll_seconds': 20,
     'port': 8765,
@@ -1281,7 +1281,7 @@ def main():
     threading.Thread(target=sync_loop, daemon=True).start()
     threading.Thread(target=export_loop, daemon=True).start()
     url = 'http://localhost:%d' % port
-    print('且曼大冰小屋 AI 擂台榜 已启动')
+    print('学员AI擂台排行榜 已启动')
     print('  本机打开：            %s' % url)
     ip = lan_ip()
     if ip:

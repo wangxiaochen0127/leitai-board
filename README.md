@@ -1,4 +1,4 @@
-# 大冰小屋 AI 擂台榜
+# 学员AI擂台排行榜
 
 给集训营用的实时积分大屏。学员每天的笔记、作业、考勤、课堂加分来自飞书电子表格，AI 工具的 token 用量由学员电脑自动上报，大屏按总分排成武侠风的擂台榜：盟主、左右护法、第 4 名往后的榜单、分舵争霸和滚动快报，有人超车、杀入三甲、盟主易位都会播动画和音效。
 
@@ -20,7 +20,7 @@
 
 1. 在 `board/config.json` 里填：`start_date`（开营日）、`report_key`（上报口令），用飞书表格时再填 `feishu.app_id`、`feishu.app_secret`、`feishu.sheet_url`。
 2. 把学员名单写进 `board/学员名单模板.csv`，照片按“姓名.jpg”放进 `board/assets/头像/`。
-3. 双击 `board/且曼大冰小屋AI擂台榜.app` 启动（或在 `board/` 里运行 `python3 sync_server.py`），浏览器打开 http://localhost:8765 。
+3. 双击 `board/学员AI擂台排行榜.app` 启动（或在 `board/` 里运行 `python3 sync_server.py`），浏览器打开 http://localhost:8765 。
 4. 学员按 `student/先看这里.txt` 安装上报程序和 Chrome 插件。
 
 更详细的说明见 `board/使用说明.md`、`board/操作流程（榜单电脑）.txt`、`student/操作流程（学员电脑）.txt`。

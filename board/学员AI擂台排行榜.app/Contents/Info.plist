@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>且曼大冰小屋 AI 擂台榜</string>
+	<string>学员AI擂台排行榜</string>
 	<key>CFBundleExecutable</key>
 	<string>launcher</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>cn.qieman.xiaowu.leitai</string>
+	<string>app.leitai.studentranking</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>且曼大冰小屋AI擂台榜</string>
+	<string>学员AI擂台排行榜</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -27,10 +27,10 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>擂台榜的程序、设置和学员名单放在桌面上的「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+	<string>擂台榜的程序、设置和学员名单放在桌面上的「学员AI擂台排行榜」文件夹里，需要读取它们才能启动。</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>擂台榜的程序、设置和学员名单放在「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+	<string>擂台榜的程序、设置和学员名单放在「学员AI擂台排行榜」文件夹里，需要读取它们才能启动。</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>擂台榜的程序、设置和学员名单放在「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+	<string>擂台榜的程序、设置和学员名单放在「学员AI擂台排行榜」文件夹里，需要读取它们才能启动。</string>
 </dict>
 </plist>

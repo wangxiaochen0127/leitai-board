@@ -1,7 +1,7 @@
 #!/bin/bash
-# 且曼大冰小屋AI擂台榜：双击启动同步程序并打开大屏；运行中再次双击，可以打开大屏或停止运行。
-APP_NAME="且曼大冰小屋AI擂台榜"
-TITLE="且曼大冰小屋 AI 擂台榜"
+# 学员AI擂台排行榜：双击启动同步程序并打开大屏；运行中再次双击，可以打开大屏或停止运行。
+APP_NAME="学员AI擂台排行榜"
+TITLE="学员AI擂台排行榜"
 SELF="$(cd "$(dirname "$0")" && pwd)"
 DIR="$(cd "$SELF/../../.." && pwd)"
 if [ ! -f "$DIR/sync_server.py" ]; then
