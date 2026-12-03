@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>擂台榜 · 学员注意事项</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#ECE9E2;      /* 宣纸灰白 */
+  --sheet:#F7F5F0;      /* 告示纸面 */
+  --ink:#1E1C19;        /* 墨 */
+  --ink-2:#55504A;      /* 淡墨 */
+  --rule:#CFC8BC;       /* 界格线 */
+  --seal:#B3291C;       /* 朱印 */
+  --jade:#2E6B4A;       /* 正常（与插件图标的绿色一致） */
+  --amber:#B97A1E;      /* 擂台灯火 */
+  --song:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --hei:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;font:16px/1.75 var(--hei);color:var(--ink);-webkit-text-size-adjust:100%}
+.sheet{max-width:720px;margin:0 auto;background:var(--sheet);padding:56px 48px 64px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-height:100vh}
+
+/* 题头：榜文 + 朱印 */
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-bottom:28px;border-bottom:3px double var(--ink)}
+.head h1{margin:0;font:700 clamp(44px,9vw,68px)/1.05 var(--song);letter-spacing:.12em}
+.head p{margin:14px 0 0;color:var(--ink-2);font-size:15px;line-height:1.7}
+.seal{width:92px;height:92px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);display:grid;grid-template-columns:1fr 1fr;place-items:center;font:700 30px/1 var(--song);padding:6px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 4px rgba(179,41,28,.35)}
+.seal span{display:block}
+
+.lead{margin:28px 0 0;font:500 19px/1.8 var(--song);letter-spacing:.02em}
+.lead b{font-weight:700}
+
+section{margin-top:48px}
+h2{margin:0 0 14px;font:700 24px/1.4 var(--song);letter-spacing:.06em;display:flex;align-items:baseline;gap:12px}
+h2::before{content:"";flex:none;width:10px;height:10px;background:var(--seal);transform:translateY(-3px) rotate(45deg)}
+h3{margin:0 0 6px;font:700 17px/1.5 var(--hei)}
+p{margin:0 0 12px}
+.muted{color:var(--ink-2)}
+ul.plain{margin:0;padding:0;list-style:none}
+ul.plain li{position:relative;padding-left:20px;margin-bottom:10px}
+ul.plain li::before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:1.5px;background:var(--ink-2)}
+
+/* 每天两件事 */
+.daily{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);margin-top:6px}
+.daily div{padding:18px 20px}
+.daily div+div{border-left:1.5px solid var(--ink)}
+.daily h3{font:700 19px/1.4 var(--song)}
+.daily p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* 算 / 不算 */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.ledger>div{padding:16px 20px 8px 0}
+.ledger>div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.ledger h3{font:700 18px/1.4 var(--song);margin-bottom:10px}
+.ledger .yes h3{color:var(--jade)}
+.ledger .no h3{color:var(--seal)}
+.ledger li{font-size:15px}
+
+/* 不要做 */
+.dont{border-left:4px solid var(--seal);background:rgba(179,41,28,.05);padding:16px 20px 6px}
+.dont li{margin-bottom:12px}
+.dont b{font-weight:700}
+
+/* 插件图标示意 */
+.status{display:grid;gap:12px}
+.st{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.st:last-child{border-bottom:0}
+.icon{position:relative;width:40px;height:40px;border-radius:9px;background:#3a3631;margin-left:12px}
+.icon::after{content:"擂";position:absolute;inset:0;display:grid;place-items:center;color:#F1C27A;font:700 20px/1 var(--song)}
+.icon i{position:absolute;right:-16px;bottom:-6px;min-width:22px;height:18px;padding:0 5px;border-radius:5px;color:#fff;font:700 11px/18px var(--hei);font-style:normal;text-align:center;z-index:1}
+.icon i.ok{background:var(--jade)}
+.icon i.bad{background:var(--seal)}
+.icon i.none{display:none}
+.st p{margin:0;font-size:15px}
+.st b{font-weight:700}
+
+/* 更新步骤（这是真正的先后顺序，所以编号） */
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--song)}
+code{font:600 .92em/1 ui-monospace,Menlo,Consolas,monospace;background:#E6E1D7;padding:2px 5px;border-radius:3px;word-break:break-all}
+
+/* 常见情况 */
+.faq dt{font:700 16px/1.6 var(--hei);margin-top:16px}
+.faq dd{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+
+.foot{margin-top:56px;padding-top:20px;border-top:3px double var(--ink);font-size:14px;color:var(--ink-2)}
+.foot b{color:var(--ink)}
+
+@media (max-width:600px){
+  .sheet{padding:32px 20px 48px;border:0}
+  .head{grid-template-columns:1fr;gap:16px}
+  .seal{position:absolute;right:20px;top:30px;width:68px;height:68px;font-size:22px}
+  .head{position:relative}
+  .head h1{padding-right:84px}
+  .lead{font-size:17px}
+  section{margin-top:40px}
+  h2{font-size:21px}
+  .daily,.ledger{grid-template-columns:1fr}
+  .daily div+div{border-left:0;border-top:1.5px solid var(--ink)}
+  .ledger>div{padding:14px 0 6px}
+  .ledger>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .st{grid-template-columns:72px 1fr}
+}
+@media print{html{background:#fff}.sheet{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="head">
+    <div>
+      <h1>擂台须知</h1>
+      <p>大冰小屋 AI 集训营 · 擂台榜 token 上报<br>写给已经装好上报程序和 Grok 插件的同学</p>
+    </div>
+    <div class="seal" aria-hidden="true"><span>擂</span><span>台</span><span>榜</span><span>令</span></div>
+  </header>
+
+  <p class="lead">你在 WorkBuddy、Claude、Codex、Grok Bot 里用掉的 token，会自动算进擂台榜，<b>每 5000 万 token 加 1 分</b>。程序只读“用了多少 token”这个数字，不读、也不上传任何对话内容。下面这些事做对了，你的每一分都不会漏。</p>
+
+  <section>
+    <h2>每天开机后，确认两件事</h2>
+    <div class="daily">
+      <div>
+        <h3>上报窗口开着</h3>
+        <p>双击安装包里的「启动上报」，看到“已连上榜单”。这个窗口可以最小化，但不要关。</p>
+      </div>
+      <div>
+        <h3>Chrome 开着</h3>
+        <p>Grok 插件住在 Chrome 里。Chrome 退出了，Grok Bot 的用量就暂停上报。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>哪些用量算数</h2>
+    <div class="ledger">
+      <div class="yes">
+        <h3>会算进擂台榜</h3>
+        <ul class="plain">
+          <li>WorkBuddy</li>
+          <li>Claude 桌面版的任务模式，或 Claude Code</li>
+          <li>Codex 桌面版</li>
+          <li>Grok Bot（Chrome 里登录的必须是你用 Grok Bot 的那个账号）</li>
+          <li>以上都要在装了上报程序的这台电脑上用</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>不会算</h3>
+        <ul class="plain">
+          <li>Claude、Codex 的网页版和手机 App</li>
+          <li>Cursor，以及没有列在左边的其他 AI 工具</li>
+          <li>在别的电脑上用的</li>
+          <li>开营日之前用掉的</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>这几件事别做</h2>
+    <div class="dont">
+      <ul class="plain">
+        <li><b>别关上报窗口。</b>关了就停止上报。不小心关了，重新双击「启动上报」，之前的用量会自动补报。</li>
+        <li><b>别完全退出 Chrome。</b>Mac 上可以关掉窗口，但不要按 Cmd+Q；Windows 上不要关掉最后一个 Chrome 窗口，最小化就好。</li>
+        <li><b>别移动、改名或删除「擂台榜学员安装包」文件夹</b>，尤其是里面的「Grok扩展」文件夹。Chrome 插件就是从这里加载的，挪了位置插件会失效。</li>
+        <li><b>别在别人的名字下上报，也别在自己的上报里选错名字。</b>选错了请告诉老师更正。</li>
+        <li><b>上课时别合上电脑。</b>合盖会休眠，休眠期间不上报。打开后会自动补上，但大屏会晚一些才看到你涨分。</li>
+      </ul>
+    </div>
+    <p class="muted" style="margin-top:14px">grok.com 的网页可以随时关掉，不影响上报。标签栏最左边那个固定的 grok.com 小标签页，被关掉、被 Chrome 休眠了，插件都会自己重新打开或唤醒，不用管它。</p>
+  </section>
+
+  <section>
+    <h2>怎么看上报是不是正常</h2>
+    <div class="status">
+      <div class="st">
+        <div class="icon"><i class="ok">25万</i></div>
+        <p><b>插件图标上是绿色数字</b>：Grok Bot 正常上报，数字是开营以来累计的 token。</p>
+      </div>
+      <div class="st">
+        <div class="icon"><i class="bad">!</i></div>
+        <p><b>插件图标上是红色“!”</b>：出了问题。点一下插件图标，弹窗里会写原因和该怎么做。</p>
+      </div>
+      <div class="st">
+        <div class="icon"><i class="none"></i></div>
+        <p><b>上报窗口里隔一会儿出现“已上报：这台电脑计入 xx token”</b>：WorkBuddy、Claude、Codex 正常上报。</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">大屏右下角的“token 上报在线 几/几”也能看到有多少同学在线。</p>
+  </section>
+
+  <section>
+    <h2>离开教室、断网了怎么办</h2>
+    <p>不用担心，用量不会丢。上报程序读的是你电脑上的使用记录，Grok 插件读的是你 grok.com 账号里的用量明细，这些记录一直都在。回到教室、连上和榜单电脑同一个 Wi‑Fi 后，几分钟内会自动把这段时间的用量一起补报上去。</p>
+  </section>
+
+  <section>
+    <h2>常见情况</h2>
+    <dl class="faq">
+      <dt>电脑右上角弹出通知，说 grok.com 登录过期</dt>
+      <dd>在 Chrome 标签栏最左边的 grok.com 小标签页里，重新登录你用 Grok Bot 的账号，再点插件图标里的“立即读取一次”。这是唯一需要你自己动手的情况。</dd>
+      <dt>上报窗口里提示连不上榜单</dt>
+      <dd>确认你和榜单电脑连的是同一个 Wi‑Fi。用量不会丢，连上后自动补报。</dd>
+      <dt>Claude 用了很多，大屏上没涨</dt>
+      <dd>确认用的是 Claude 桌面版的任务模式或 Claude Code，而且是在装了上报程序的这台电脑上。网页版统计不到。</dd>
+      <dt>大屏上的 token 涨了，分数没涨</dt>
+      <dd>每满 5000 万 token 才加 1 分，还没攒够一整份时分数不会变。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>之前装过 Grok 插件的同学，更新一次</h2>
+    <p>新版插件（2.4）会自己恢复中断，装好后不用再反复操作。更新只需一次：</p>
+    <ol class="steps">
+      <li>把新安装包里「Grok扩展」文件夹里的文件，全部复制到你当初加载的那个「Grok扩展」文件夹里，替换旧文件。文件夹位置不要变。</li>
+      <li>在 Chrome 地址栏输入 <code>chrome://extensions</code> 回车，找到“擂台榜 · Grok Bot 用量上报”，点它卡片上的刷新按钮。</li>
+      <li>卡片上的版本号变成 2.4 就好了。榜单地址和名字都还在，不用重新填。</li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <b>遇到问题</b>：把上报窗口里最后几行，或者 Grok 插件弹窗里的文字截图，发给老师。
+  </footer>
+
+</main>
+</body>
+</html>

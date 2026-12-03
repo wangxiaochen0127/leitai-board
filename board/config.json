@@ -1,0 +1,39 @@
+{
+  "_说明": "填法见《使用说明.md》。改完保存即可，同步程序下一轮会自动读到，不用重启（端口除外）。",
+  "csv_path": "学员名单模板.csv",
+  "feishu": {
+    "app_id": "",
+    "app_secret": "",
+    "bitable_url": "",
+    "sheet_url": ""
+  },
+  "fields": {
+    "name": "姓名",
+    "city": "分舵",
+    "notes": "笔记",
+    "hw": "作业",
+    "att": "考勤",
+    "bonus": "课堂额外加分",
+    "tok": "token",
+    "date": "日期"
+  },
+  "rules": {
+    "note": 1,
+    "homework": 1,
+    "attendance": 1,
+    "bonus": 1,
+    "token_per_point": 50000000
+  },
+  "title": "大冰小屋 AI 集训营",
+  "start_date": "2026-11-17",
+  "poll_seconds": 20,
+  "sheet_daily_at": "12:00",
+  "bonus_reset_at": "00:00",
+  "export_at": "20:30",
+  "sheet_mode": "score",
+  "sheet_day_max": 0,
+  "port": 8765,
+  "open_browser": true,
+  "token_metric": "total",
+  "report_key": ""
+}

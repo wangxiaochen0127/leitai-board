@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>且曼大冰小屋 AI 擂台榜</string>
+	<key>CFBundleExecutable</key>
+	<string>launcher</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>cn.qieman.xiaowu.leitai</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>且曼大冰小屋AI擂台榜</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.13</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>擂台榜的程序、设置和学员名单放在桌面上的「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>擂台榜的程序、设置和学员名单放在「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>擂台榜的程序、设置和学员名单放在「且曼大冰小屋AI擂台榜」文件夹里，需要读取它们才能启动。</string>
+</dict>
+</plist>

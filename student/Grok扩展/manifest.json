@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "擂台榜 · Grok Bot 用量上报",
+  "version": "2.5",
+  "description": "每分钟读取本人 grok.com 账号里 Grok Bot 的逐条用量（不含 Cursor），发给擂台榜。只读 token 数字，不读对话内容。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting",
+    "tabs",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://grok.com/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "擂台榜 · Grok Bot 用量上报",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

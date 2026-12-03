@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+body{width:340px;margin:0;padding:16px;font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222}
+h1{font-size:16px;margin:0 0 10px}
+label{display:block;margin:10px 0 4px;color:#555}
+input,select,button{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:1px solid #bbb;border-radius:6px}
+button{margin-top:12px;background:#8a1c14;color:#fff;border-color:#8a1c14;cursor:pointer}
+button.ghost{background:#fff;color:#8a1c14}
+#msg{margin-top:10px;min-height:22px;color:#8a3b12}
+#state{padding:10px 12px;border-radius:6px;background:#f3efe6;font-size:13px;white-space:pre-wrap;word-break:break-all}
+#state.ok{background:#e5f4e4}#state.bad{background:#fbebeb}
+</style></head>
+<body>
+<h1>擂台榜 · Grok Bot 用量上报</h1>
+<div id="state">正在读取…</div>
+<button id="now" class="ghost" type="button">立即读取一次</button>
+<label for="server">榜单电脑的地址（老师给的，形如 http://192.168.1.8:8765）</label>
+<input id="server" placeholder="http://192.168.1.8:8765">
+<label for="key">上报口令（没有就留空）</label>
+<input id="key">
+<button id="load" class="ghost" type="button">获取名单</button>
+<label for="name">我是</label>
+<select id="name"><option value="">先点上面的“获取名单”</option></select>
+<button id="save" type="button">保存</button>
+<div id="msg"></div>
+<script src="popup.js"></script>
+</body></html>

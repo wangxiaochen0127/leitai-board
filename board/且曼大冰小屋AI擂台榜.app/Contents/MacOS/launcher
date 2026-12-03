@@ -1,0 +1,97 @@
+#!/bin/bash
+# 且曼大冰小屋AI擂台榜：双击启动同步程序并打开大屏；运行中再次双击，可以打开大屏或停止运行。
+APP_NAME="且曼大冰小屋AI擂台榜"
+TITLE="且曼大冰小屋 AI 擂台榜"
+SELF="$(cd "$(dirname "$0")" && pwd)"
+DIR="$(cd "$SELF/../../.." && pwd)"
+if [ ! -f "$DIR/sync_server.py" ]; then
+  # 系统可能把应用挪到临时位置运行（下载来的文件常这样），到常用位置找文件夹
+  for c in "$HOME/Desktop/$APP_NAME" "$HOME/Documents/$APP_NAME" "$HOME/Downloads/$APP_NAME" "$HOME/$APP_NAME"; do
+    if [ -f "$c/sync_server.py" ]; then DIR="$c"; break; fi
+  done
+fi
+tell() { osascript -e "display dialog \"$1\" with title \"$TITLE\" buttons {\"好\"} default button 1 giving up after ${2:-120}" >/dev/null 2>&1; }
+if [ ! -f "$DIR/sync_server.py" ]; then
+  tell "没找到擂台榜的文件。请把「$APP_NAME」文件夹放到桌面（不要放在别的文件夹里面），再打开文件夹里的这个应用。
+
+也可以双击文件夹里的「启动擂台榜.command」启动。"
+  exit 1
+fi
+cd "$DIR" 2>/dev/null || true
+PORT="$(grep -o '"port"[^0-9]*[0-9][0-9]*' "$DIR/config.json" 2>/dev/null | grep -o '[0-9][0-9]*$')"
+[ -z "$PORT" ] && PORT=8765
+URL="http://localhost:$PORT"
+alive() { curl -s -m 2 -o /dev/null "$URL/api/data"; }
+open_board() {
+  if [ -d "/Applications/Google Chrome.app" ]; then open -na "Google Chrome" --args --app="$URL"
+  else open "$URL"; fi
+}
+stop_server() {
+  [ -f "$DIR/.server.pid" ] && kill "$(cat "$DIR/.server.pid")" 2>/dev/null
+  rm -f "$DIR/.server.pid" 2>/dev/null
+  for p in $(lsof -ti "tcp:$PORT" -sTCP:LISTEN 2>/dev/null); do kill "$p" 2>/dev/null; done
+}
+via_terminal() {   # 本应用没被允许访问这个文件夹时，交给“终端”启动（终端一般已有权限）
+  tell "macOS 没有允许本应用访问「$APP_NAME」所在的文件夹，这次改用“终端”启动：马上会弹出一个终端窗口，大屏随后打开。终端窗口不要关，关掉就停止了。
+
+想以后直接双击本应用启动：打开“系统设置 → 隐私与安全性 → 文件和文件夹”，找到「$APP_NAME」，打开“桌面文件夹”；列表里没有它的话，也可以在“完全磁盘访问权限”里把它加进去。" 60
+  open -a Terminal "$DIR/启动擂台榜.command"
+  exit 0
+}
+
+if alive; then
+  ANS="$(osascript -e "button returned of (display dialog \"擂台榜正在运行。\" with title \"$TITLE\" buttons {\"停止运行\", \"取消\", \"打开大屏\"} default button \"打开大屏\" cancel button \"取消\")" 2>/dev/null)"
+  case "$ANS" in
+    "打开大屏") open_board ;;
+    "停止运行") stop_server; tell "擂台榜已停止。" 10 ;;
+  esac
+  exit 0
+fi
+
+# 能不能读写这个文件夹（macOS 的隐私保护可能不让本应用访问“桌面”）
+LOG="$DIR/运行记录.log"
+if ! { [ -r "$DIR/sync_server.py" ] && head -c 1 "$DIR/sync_server.py" >/dev/null 2>&1 && : >> "$LOG"; } 2>/dev/null; then
+  via_terminal
+fi
+
+# 找一个真正能用的 Python 3（跳过没装好的“空壳” python3）
+PY=""
+for p in "$HOME"/.workbuddy/binaries/python/versions/*/bin/python3 /opt/homebrew/bin/python3 /usr/local/bin/python3 /Library/Frameworks/Python.framework/Versions/Current/bin/python3 /usr/bin/python3; do
+  [ -x "$p" ] && "$p" -c 'import http.server, json' >/dev/null 2>&1 && { PY="$p"; break; }
+done
+if [ -z "$PY" ]; then
+  tell "这台电脑还没有可用的 Python 3。请先打开 WorkBuddy 让它完整运行一次任务（它自带 Python），再打开本应用。"
+  exit 1
+fi
+
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] 启动：$PY" >> "$LOG"
+nohup "$PY" -u "$DIR/sync_server.py" --no-browser >> "$LOG" 2>&1 &
+SERVER_PID=$!
+echo "$SERVER_PID" > "$DIR/.server.pid"
+# 擂台榜运行期间不让电脑和屏幕自动休眠（合上盖子仍会休眠）
+command -v caffeinate >/dev/null 2>&1 && (nohup caffeinate -dims -w "$SERVER_PID" >/dev/null 2>&1 &)
+for i in $(seq 60); do
+  alive && break
+  kill -0 "$SERVER_PID" 2>/dev/null || break   # 程序已经退出，不用再等
+  sleep 0.5
+done
+if ! alive; then
+  if tail -20 "$LOG" 2>/dev/null | grep -q "Operation not permitted\|Permission denied"; then via_terminal; fi
+  LAST="$(tail -4 "$LOG" 2>/dev/null | sed 's/"/“/g')"
+  tell "擂台榜没能启动。运行记录的最后几行：
+
+$LAST
+
+可以先双击文件夹里的「启动擂台榜.command」启动，并把上面这几行发给技术同事。"
+  exit 1
+fi
+open_board
+IP="$(ipconfig getifaddr en0 2>/dev/null)"; [ -z "$IP" ] && IP="$(ipconfig getifaddr en1 2>/dev/null)"
+ADDR="http://${IP:-这台电脑的IP}:$PORT"
+tell "擂台榜已启动，大屏已打开（按回车开场，按 F 全屏）。
+
+学员的上报程序和浏览器扩展里填这个地址（不要填 localhost）：
+$ADDR
+
+要停止运行，再打开一次本应用，选“停止运行”。" 60
+exit 0
